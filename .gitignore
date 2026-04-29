@@ -42,3 +42,24 @@ app-example
 # generated native folders
 /ios
 /android
+
+# IDEs and Editors
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS metadata
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Logs and Caches
+*.log
+.eslintcache
+coverage/
+.temp/
+.tmp/
