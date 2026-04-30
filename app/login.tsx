@@ -3,8 +3,6 @@ import { View, Text, Pressable, TextInput, KeyboardAvoidingView, Platform, Scrol
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Feather } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import { FirebaseRecaptchaVerifierModal } from 'expo-firebase-recaptcha';
-import { signInWithPhoneNumber } from 'firebase/auth';
 import { auth, app, firebaseConfig } from '../firebaseConfig';
 
 export default function LoginScreen() {
@@ -12,7 +10,6 @@ export default function LoginScreen() {
   const [selectedRole, setSelectedRole] = useState<'patient' | 'caregiver'>('patient');
   const [phone, setPhone] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const recaptchaVerifier = useRef(null);
 
   const handleLogin = async () => {
     if (!phone) {
@@ -26,20 +23,20 @@ export default function LoginScreen() {
       const cleaned = phone.replace(/\D/g, '');
       const formattedPhone = phone.startsWith('+') ? `+${cleaned}` : `+91${cleaned}`;
       
-      // Perform Firebase phone sign-in request
-      const confirmation = await signInWithPhoneNumber(auth, formattedPhone, recaptchaVerifier.current as any);
-      
-      // Navigate to OTP hook passing verification ID payload and flow details
-      router.push({ 
-        pathname: '/otp-verification', 
-        params: { 
-          verificationId: confirmation.verificationId,
-          flow: 'login',
-          role: selectedRole
-        } 
-      });
+      // Mocking Firebase phone sign-in request for prototype
+      setTimeout(() => {
+        // Navigate to OTP hook passing mock verification ID payload
+        router.push({ 
+          pathname: '/otp-verification', 
+          params: { 
+            verificationId: 'mock-verification-id-12345',
+            flow: 'login',
+            role: selectedRole
+          } 
+        });
+      }, 1000);
     } catch (err: any) {
-      console.log('Firebase OTP Error details:', err);
+      console.log('OTP Error details:', err);
       console.error(err);
       Alert.alert('Error sending OTP', err.message || 'Failed to send verification code.');
     } finally {
@@ -188,12 +185,6 @@ export default function LoginScreen() {
         </View>
       </KeyboardAvoidingView>
 
-      {/* Recaptcha Verification Modal specifically loaded globally */}
-      <FirebaseRecaptchaVerifierModal
-        ref={recaptchaVerifier}
-        firebaseConfig={firebaseConfig}
-        attemptInvisibleVerification={false}
-      />
     </SafeAreaView>
   );
 }
